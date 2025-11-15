@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+  body { text-align:center; font-family:Arial; margin-top:50px; }
+  input { width:220px; height:40px; text-align:right; font-size:20px; }
+  button { width:50px; height:50px; font-size:18px; margin:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+  <h2>Simple Calculator</h2>
+  <input type="text" id="display" readonly><br><br>
+  <div>
+    <button>7</button><button>8</button><button>9</button><button>/</button><br>
+    <button>4</button><button>5</button><button>6</button><button>*</button><br>
+    <button>1</button><button>2</button><button>3</button><button>-</button><br>
+    <button>0</button><button>.</button><button>=</button><button>+</button><br>
+    <button id="clear">C</button>
+  </div>
+
+<script>
+  const display = document.getElementById("display");
+  const buttons = document.querySelectorAll("button");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const value = btn.textContent;
+
+      // Agar 'C' press hua to clear karo
+      if (value === "C") {
+        display.value = "";
+      }
+      // Agar '=' press hua to result show karo
+      else if (value === "=") {
+        try {
+          display.value = eval(display.value);
+        } catch {
+          display.value = "Error";
+        }
+      } else {
+        display.value += value;
+      }
+    });
+  });
+</script>
+</body>
+</html>
